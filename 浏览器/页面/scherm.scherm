@@ -1,0 +1,87 @@
+scherm "scherm" {
+  titel = "Schermtaal — front-endtaal"
+  breedte = 1080
+  hoogte = 720
+  achtergrond = #0e1013
+
+  stel doek = #0e1013
+  stel paneel = #17191d
+  stel sel = #1e2127
+  stel lijn = #32363d
+  stel papier = #eae6d8
+  stel zacht = #a5a296
+  stel dim = #8a8880
+  stel amber = #d8b34b
+  stel hel = #f4e39a
+  stel diep = #5b4c18
+  stel roest = #d47a58
+  stel olijf = #9aa66a
+
+  stel W = blad.breedte
+  stel H = blad.hoogte
+  stel marge = 18
+
+  // ---- kop ------------------------------------------------------------
+  vlak { links = 18 boven = 14 breedte = 40 hoogte = 40 ronding = 12 vulling = diep rand = amber }
+  tekst { links = 27 boven = 24 grootte = 16 gewicht = "vet" kleur = hel tekst = "LT" }
+  tekst { links = 70 boven = 14 grootte = 18 gewicht = "vet" kleur = papier tekst = "LATTICE" }
+  tekst { links = 70 boven = 38 grootte = 11.5 kleur = zacht tekst = "schermtaal · onafhankelijke front-endtaal" }
+
+  stel nav_x = W - 18 - 270
+  knop { links = nav_x boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "werkbank" actie = "werkbank" }
+  knop { links = nav_x + 92 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "taal" actie = "taal" }
+  knop { links = nav_x + 184 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "help" actie = "help" }
+  vlak { links = marge boven = 64 breedte = W - 2 * marge hoogte = 1 vulling = lijn }
+
+  // ---- titel ----------------------------------------------------------
+  tekst { links = 18 boven = 80 grootte = 34 gewicht = "vet" kleur = papier tekst = "De voorkant is een taal." }
+  tekst { links = 18 boven = 126 breedte = W - 36 omloop = waar grootte = 13.5 kleur = zacht tekst = "Deze browser en de Werkbank zijn niet in steen gebeiteld: hun pagina's staan in .scherm-bestanden. Schermtaal is een eigen front-endtaal met een eigen lexer, parser, AST, uitdrukkingen, widgets, renderer en browser." }
+
+  // ---- codevoorbeeld --------------------------------------------------
+  stel voorbeeld = "scherm \"welkom\" {\n  stel accent = #d8b34b\n\n  kader {\n    links = 18 boven = 18\n    breedte = 400 hoogte = 160\n    titel = \"HALLO\"\n\n    tekst {\n      links = 16 boven = 46\n      grootte = 18 kleur = accent\n      tekst = \"Hallo, lezer.\"\n    }\n  }\n}"
+
+  stel inhoud_y = 188
+  stel inhoud_h = 382
+  stel code_w = max(360, (W - 36 - 14) * 0.53)
+  kader {
+    links = 18
+    boven = inhoud_y
+    breedte = code_w
+    hoogte = inhoud_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "EEN PAGINA SCHRIJF JE ZO"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+    tekst { links = 18 boven = 44 breedte = code_w - 36 grootte = 11.5 kleur = papier omloop = waar tekst = voorbeeld }
+    tekst { links = 18 boven = inhoud_h - 28 breedte = code_w - 36 grootte = 10.5 kleur = dim tekst = "Klik op een knop, typ een commando of volg een bladwijzer." }
+  }
+
+  // ---- wat de taal heeft ----------------------------------------------
+  stel feiten_y = inhoud_y
+  stel feiten_x = 18 + code_w + 14
+  stel feiten_w = W - 36 - code_w - 14
+  vlak { links = feiten_x boven = feiten_y breedte = feiten_w hoogte = inhoud_h ronding = 10 vulling = paneel rand = lijn }
+  vlak { links = feiten_x boven = feiten_y + 18 breedte = 3 hoogte = inhoud_h - 36 vulling = amber }
+  tekst { links = feiten_x + 18 boven = feiten_y + 14 grootte = 11 kleur = amber tekst = "EEN EIGEN TAAL, GEEN SJABLOON" }
+  tekst { links = feiten_x + 18 boven = feiten_y + 42 breedte = feiten_w - 36 grootte = 11.5 kleur = zacht omloop = waar tekst = "De taal heeft een eigen lexer, parser en AST. Er is geen HTML-parser, geen JavaScript-motor en geen CSS-parser in de buurt." }
+  tekst { links = feiten_x + 18 boven = feiten_y + 104 breedte = feiten_w - 36 grootte = 11.5 kleur = papier omloop = waar tekst = "• waarden: getal, tekst, waarheid, kleur, lijst en voorwerp\n• stel, als / anders en voor ... in ...\n• uitdrukkingen met rekenen, vergelijken en en / of / niet\n• leden (staat.bron) en indexen (lijst[i])\n• functies zoals tekst(), lengte(), vloer(), bereik() en wijs()\n• widgets: kader, vlak, tekst, lijn en knop" }
+  tekst { links = feiten_x + 18 boven = feiten_y + 276 breedte = feiten_w - 36 grootte = 11.5 kleur = zacht omloop = waar tekst = "De renderer lost de widgetboom op in absolute dozen en tekent die in het eigen RGBA-raster. Tekens komen uit CoreText; alle andere pixels tekent de Schermtaal zelf." }
+  tekst { links = feiten_x + 18 boven = feiten_y + 350 breedte = feiten_w - 36 grootte = 10.5 kleur = dim tekst = "bestanden: 页面/*.scherm · module: 源码/scherm.rs" }
+
+  // ---- bladen in deze browser ------------------------------------------
+  stel bladen_y = 588
+  tekst { links = 18 boven = bladen_y grootte = 12 gewicht = "vet" kleur = hel tekst = "Bladen in deze Schermbrowser" }
+  tekst { links = 238 boven = bladen_y + 2 grootte = 10.5 kleur = dim tekst = "klik een kaart of typ: blad <naam>" }
+  stel blad_knop_w = (W - 36 - 3 * 10) / 4
+  voor i, blad_item in blad.bladen {
+    stel bx = 18 + i * (blad_knop_w + 10)
+    vlak { links = bx boven = bladen_y + 24 breedte = blad_knop_w hoogte = 34 ronding = 8 vulling = sel rand = lijn actie = "blad " + blad_item.sleutel }
+    tekst { links = bx + 14 boven = bladen_y + 33 breedte = blad_knop_w - 28 grootte = 10.5 kleur = zacht tekst = blad_item.sleutel + "  ·  " + blad_item.titel }
+  }
+
+  tekst { links = 18 boven = H - 34 grootte = 10 kleur = dim tekst = "lattice://scherm · blad " + tekst(blad.nummer) + "/" + tekst(blad.aantal) + " · typ volgende voor het volgende blad" }
+}

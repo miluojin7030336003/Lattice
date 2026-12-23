@@ -1,0 +1,1 @@
+Lattice leest tekst uit een bestand.

@@ -1,0 +1,102 @@
+scherm "taal" {
+  titel = "Lattice — taalgids"
+  breedte = 1080
+  hoogte = 720
+  achtergrond = #0e1013
+
+  stel doek = #0e1013
+  stel paneel = #17191d
+  stel sel = #1e2127
+  stel lijn = #32363d
+  stel papier = #eae6d8
+  stel zacht = #a5a296
+  stel dim = #8a8880
+  stel amber = #d8b34b
+  stel hel = #f4e39a
+  stel diep = #5b4c18
+  stel roest = #d47a58
+  stel olijf = #9aa66a
+
+  stel W = blad.breedte
+  stel H = blad.hoogte
+  stel marge = 18
+
+  // ---- kop ------------------------------------------------------------
+  vlak { links = 18 boven = 14 breedte = 40 hoogte = 40 ronding = 12 vulling = diep rand = amber }
+  tekst { links = 27 boven = 24 grootte = 16 gewicht = "vet" kleur = hel tekst = "LT" }
+  tekst { links = 70 boven = 14 grootte = 18 gewicht = "vet" kleur = papier tekst = "LATTICE" }
+  tekst { links = 70 boven = 38 grootte = 11.5 kleur = zacht tekst = "taalgids · de uitvoerbare taal" }
+
+  stel nav_x = W - 18 - 270
+  knop { links = nav_x boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "werkbank" actie = "werkbank" }
+  knop { links = nav_x + 92 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "scherm" actie = "scherm" }
+  knop { links = nav_x + 184 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "help" actie = "help" }
+  vlak { links = marge boven = 64 breedte = W - 2 * marge hoogte = 1 vulling = lijn }
+
+  // ---- titel ----------------------------------------------------------
+  tekst { links = 18 boven = 80 grootte = 34 gewicht = "vet" kleur = papier tekst = "Een taal, geen invulformulier." }
+  tekst { links = 18 boven = 126 breedte = W - 36 omloop = waar grootte = 13.5 kleur = zacht tekst = "Lattice is een uitvoerbare Nederlandse programmeertaal. Je schrijft gewone opdrachten en kunt daarnaast een eindig domein model oplossen. De taal heeft een klein maar echt geheugen, keuzes, lussen en functies." }
+
+  // ---- de vier taalgroepen, uit de Werkbank ---------------------------
+  stel kaart_gap = 14
+  stel kaart_w = (W - 36 - 3 * kaart_gap) / 4
+  stel kaart_y = 196
+  stel kaart_h = 152
+  voor i, groep in grammatica {
+    stel kx = 18 + i * (kaart_w + kaart_gap)
+    vlak { links = kx boven = kaart_y breedte = kaart_w hoogte = kaart_h ronding = 10 vulling = paneel rand = lijn }
+    vlak { links = kx boven = kaart_y + 18 breedte = 3 hoogte = kaart_h - 36 vulling = amber }
+    tekst { links = kx + 16 boven = kaart_y + 14 grootte = 11 kleur = amber tekst = groep.label }
+    tekst { links = kx + 16 boven = kaart_y + 42 breedte = kaart_w - 28 grootte = 15 gewicht = "vet" kleur = papier omloop = waar tekst = samenvoegen(groep.onderdelen, "   ") }
+  }
+
+  // ---- een echt programma ----------------------------------------------
+  stel voorbeeld_programma = "functie faculteit(n) {\n  als n <= 1 { geef 1 }\n  geef n * faculteit(n - 1)\n}\n\nstel teller = 0\nzolang teller < 3 {\n  teller = teller + 1\n}\n\ntoon \"5! = \" + tekst(faculteit(5))"
+
+  stel notitie = "stel en laat maken veranderlijke en vaste namen.\nals / anders en zolang sturen de stroom.\nfunctie en geef geven je eigen bouwstenen.\ntoon drukt af; lees leest een tekstbestand.\n\nDaarnaast staat de oplosser: domein, variabele, beperking en oplossen brengen een eindig model tot leven."
+
+  stel onder_y = 366
+  stel onder_h = 194
+  stel code_w = max(360, (W - 36 - 14) * 0.54)
+  kader {
+    links = 18
+    boven = onder_y
+    breedte = code_w
+    hoogte = onder_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "EEN PROGRAMMA, GEEN MODEL"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+    tekst { links = 18 boven = 44 breedte = code_w - 36 grootte = 11.5 kleur = papier omloop = waar tekst = voorbeeld_programma }
+  }
+  kader {
+    links = 18 + code_w + 14
+    boven = onder_y
+    breedte = W - 36 - code_w - 14
+    hoogte = onder_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "WAT JE HIER ZIET"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+    tekst { links = 18 boven = 44 breedte = W - 36 - code_w - 46 grootte = 11.5 kleur = zacht omloop = waar tekst = notitie }
+  }
+
+  // ---- volgende stap ---------------------------------------------------
+  stel actie_y = 578
+  vlak { links = 18 boven = actie_y breedte = W - 36 hoogte = 86 ronding = 10 vulling = paneel rand = lijn }
+  tekst { links = 36 boven = actie_y + 16 grootte = 12 gewicht = "vet" kleur = hel tekst = "Verder in de browser" }
+  tekst { links = 36 boven = actie_y + 40 breedte = W - 480 grootte = 11.5 kleur = zacht omloop = waar tekst = "De voorkant van deze Werkbank is geschreven in de Schermtaal: een eigen lexer, parser, renderer en browser." }
+  knop { links = W - 18 - 3 * 122 - 12 boven = actie_y + 26 breedte = 122 hoogte = 32 vulling = diep rand = amber kleur = hel label = "Schermtaal" actie = "scherm" }
+  knop { links = W - 18 - 2 * 122 - 6 boven = actie_y + 26 breedte = 122 hoogte = 32 vulling = sel rand = lijn kleur = zacht label = "Werkbank" actie = "werkbank" }
+  knop { links = W - 18 - 122 boven = actie_y + 26 breedte = 122 hoogte = 32 vulling = sel rand = lijn kleur = zacht label = "Help" actie = "help" }
+
+  tekst { links = 18 boven = H - 34 grootte = 10 kleur = dim tekst = "lattice://taal · blad " + tekst(blad.nummer) + "/" + tekst(blad.aantal) + " · typ werkbank om terug te gaan" }
+}

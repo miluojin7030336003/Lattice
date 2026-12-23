@@ -1,0 +1,19 @@
+# Getallenpuzzel: twee cijfers die samen tien zijn, onder een groter derde cijfer.
+# Elke beperking is een pure relatie; oplossen somt de modellen op.
+
+domein cijfer = 1..9
+
+variabele a in cijfer
+variabele b in cijfer
+variabele c in cijfer
+
+beperking a != b
+beperking a + b == 10
+beperking b < c
+beperking alle_verschillend(a, b, c)
+
+oplossen {
+  toon tekst(a) + " " + tekst(b) + " " + tekst(c)
+}
+
+toon "oplossingen=" + tekst(aantal)

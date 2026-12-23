@@ -1,0 +1,112 @@
+scherm "help" {
+  titel = "Help — Schermbrowser"
+  breedte = 1080
+  hoogte = 720
+  achtergrond = #0e1013
+
+  stel doek = #0e1013
+  stel paneel = #17191d
+  stel sel = #1e2127
+  stel lijn = #32363d
+  stel papier = #eae6d8
+  stel zacht = #a5a296
+  stel dim = #8a8880
+  stel amber = #d8b34b
+  stel hel = #f4e39a
+  stel diep = #5b4c18
+  stel roest = #d47a58
+  stel olijf = #9aa66a
+
+  stel W = blad.breedte
+  stel H = blad.hoogte
+  stel marge = 18
+
+  // ---- kop ------------------------------------------------------------
+  vlak { links = 18 boven = 14 breedte = 40 hoogte = 40 ronding = 12 vulling = diep rand = amber }
+  tekst { links = 27 boven = 24 grootte = 16 gewicht = "vet" kleur = hel tekst = "LT" }
+  tekst { links = 70 boven = 14 grootte = 18 gewicht = "vet" kleur = papier tekst = "LATTICE" }
+  tekst { links = 70 boven = 38 grootte = 11.5 kleur = zacht tekst = "help · Schermbrowser" }
+
+  stel nav_x = W - 18 - 270
+  knop { links = nav_x boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "werkbank" actie = "werkbank" }
+  knop { links = nav_x + 92 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "taal" actie = "taal" }
+  knop { links = nav_x + 184 boven = 20 breedte = 86 hoogte = 26 vulling = sel rand = lijn kleur = zacht label = "scherm" actie = "scherm" }
+  vlak { links = marge boven = 64 breedte = W - 2 * marge hoogte = 1 vulling = lijn }
+
+  tekst { links = 18 boven = 80 grootte = 32 gewicht = "vet" kleur = papier tekst = "Help — knoppen, toetsen, commando's" }
+  tekst { links = 18 boven = 124 breedte = W - 36 omloop = waar grootte = 12.5 kleur = zacht tekst = "Deze pagina is in de Schermtaal geschreven. Knoppen en bladwijzers zijn echte klikzones; commando's typ je op de onderste regel en voer je uit met Enter." }
+
+  // ---- werkbank-commando's, uit de gedeelde help-tabel ----------------
+  stel paneel_y = 170
+  stel paneel_h = 286
+  stel kolom_w = (W - 36 - 14) / 2
+  kader {
+    links = 18
+    boven = paneel_y
+    breedte = kolom_w
+    hoogte = paneel_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "WERKBANK-COMMANDO'S"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    voor i, punt in hulp {
+      stel py = 44 + i * 38
+      vlak { links = 16 boven = py breedte = 118 hoogte = 26 ronding = 6 vulling = lijn }
+      tekst { links = 26 boven = py + 6 breedte = 100 grootte = 11 kleur = amber tekst = punt.label }
+      tekst { links = 150 boven = py + 6 breedte = kolom_w - 170 grootte = 11 kleur = papier tekst = punt.tekst }
+    }
+  }
+
+  // ---- browser-commando's ---------------------------------------------
+  stel rechts_x = 18 + kolom_w + 14
+  stel regels = "taal · scherm · werkbank   →  ga naar dat blad\nhelp                      →  dit hulpblad\nblad <naam>               →  open een ander blad\nterug · vooruit           →  browser-geschiedenis\nvolgende                 →  het volgende blad\nafsluiten                →  sluit de browser\n1 t/m 5                    →  laad voorbeeld 1–5"
+  kader {
+    links = rechts_x
+    boven = paneel_y
+    breedte = kolom_w
+    hoogte = paneel_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "BROWSER-COMMANDO'S"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+    tekst { links = 20 boven = 46 breedte = kolom_w - 40 grootte = 11.5 kleur = zacht omloop = waar tekst = regels }
+    tekst { links = 20 boven = paneel_h - 54 breedte = kolom_w - 40 grootte = 10.5 kleur = dim omloop = waar tekst = "Een blad is een .scherm-bestand. De adresbalk toont lattice://<sleutel>; de geschiedenis onthoudt je bezoeken." }
+  }
+
+  // ---- toetsen en muis -------------------------------------------------
+  stel toetsen_y = paneel_y + paneel_h + 14
+  stel toetsen_h = 158
+  kader {
+    links = 18
+    boven = toetsen_y
+    breedte = W - 36
+    hoogte = toetsen_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "TOETSEN EN MUIS"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    tekst { links = 20 boven = 44 breedte = (W - 76) / 2 grootte = 11.5 kleur = zacht omloop = waar tekst = "klik op een knop, een voorbeeldregel of een bladwijzer\nEnter voert de opdracht op de onderste regel uit\nEsc wist de invoer · Tab voegt twee spaties toe\nCtrl-C sluit het venster" }
+    tekst { links = 20 + (W - 76) / 2 boven = 44 breedte = (W - 76) / 2 grootte = 11.5 kleur = zacht omloop = waar tekst = "bewerken: Enter = nieuwe regel\nbewerken: Backspace = wissen\nbewerken: Esc = bron bewaren\nbewerken: Ctrl-C = sluiten" }
+  }
+
+  // ---- terug naar de werkbank -----------------------------------------
+  stel voet_y = H - 58
+  knop { links = 18 boven = voet_y breedte = 160 hoogte = 32 vulling = diep rand = amber kleur = hel label = "← naar werkbank" actie = "werkbank" }
+  knop { links = 188 boven = voet_y breedte = 120 hoogte = 32 vulling = sel rand = lijn kleur = zacht label = "taalgids" actie = "taal" }
+  knop { links = 318 boven = voet_y breedte = 150 hoogte = 32 vulling = sel rand = lijn kleur = zacht label = "schermtaal" actie = "scherm" }
+  tekst { links = 490 boven = voet_y + 10 breedte = W - 510 uitlijnen = "rechts" grootte = 10 kleur = dim tekst = "lattice://help · blad " + tekst(blad.nummer) + "/" + tekst(blad.aantal) }
+}

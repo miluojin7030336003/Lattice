@@ -1,0 +1,271 @@
+scherm "werkbank" {
+  titel = "Werkbank — Lattice"
+  breedte = 1080
+  hoogte = 720
+  achtergrond = #0e1013
+
+  // ------------------------------------------------------------------
+  // Ontwerptekens. Deze pagina is volledig in de Schermtaal geschreven.
+  // ------------------------------------------------------------------
+  stel doek = #0e1013
+  stel paneel = #17191d
+  stel sel = #1e2127
+  stel lijn = #32363d
+  stel papier = #eae6d8
+  stel zacht = #a5a296
+  stel dim = #8a8880
+  stel amber = #d8b34b
+  stel hel = #f4e39a
+  stel diep = #5b4c18
+  stel roest = #d47a58
+  stel olijf = #9aa66a
+
+  stel W = blad.breedte
+  stel H = blad.hoogte
+  stel marge = 18
+  stel rechts_w = min(420, max(300, W * 0.34))
+  stel rechts_x = W - marge - rechts_w
+  stel links_w = rechts_x - marge - 14
+  stel kop_y = 114
+  stel strip_h = min(100, max(84, H * 0.14))
+  stel prompt_y = H - 26 - 12 - 34
+  stel strip_y = prompt_y - 14 - strip_h
+  stel onderkant = strip_y - 14
+  stel inhoud_h = max(180, onderkant - kop_y)
+  stel editor_h = max(140, inhoud_h * 0.60)
+  stel console_y = kop_y + editor_h + 14
+  stel console_h = max(80, onderkant - console_y)
+  stel voorb_h = max(120, inhoud_h * 0.54)
+  stel opl_y = kop_y + voorb_h + 14
+  stel opl_h = max(80, onderkant - opl_y)
+  stel adres_w = min(340, max(240, W * 0.30))
+  stel adres_x = W - adres_w - marge
+
+  // ---- kop: merk, ondertitel en adresveld ---------------------------
+  vlak { links = 18 boven = 14 breedte = 40 hoogte = 40 ronding = 12 vulling = diep rand = amber }
+  tekst { links = 27 boven = 24 grootte = 16 gewicht = "vet" kleur = hel tekst = "LT" }
+  tekst { links = 70 boven = 14 grootte = 18 gewicht = "vet" kleur = papier tekst = "LATTICE" }
+  tekst { links = 70 boven = 38 grootte = 11.5 kleur = zacht tekst = "schermtaal · eigen renderer · eigen browser" }
+
+  vlak { links = adres_x boven = 22 breedte = adres_w hoogte = 26 ronding = 13 vulling = sel rand = lijn }
+  vlak { links = adres_x + 12 boven = 31 breedte = 6 hoogte = 6 ronding = 3 vulling = amber }
+  tekst { links = adres_x + 26 boven = 26 breedte = adres_w - 40 grootte = 11.5 kleur = zacht tekst = blad.adres }
+  als W >= 1000 {
+    tekst { links = adres_x - 280 boven = 30 breedte = 260 uitlijnen = "rechts" grootte = 10 kleur = dim tekst = "schermtaal 1.0 · RGBA-raster · 0 HTML" }
+  }
+
+  // ---- werkwoorden: echte knoppen met een klikzone --------------------
+  knop { links = 18 boven = 70 breedte = 84 hoogte = 28 vulling = diep rand = amber kleur = hel label = "oplossen" actie = "oplossen" }
+  knop { links = 109 boven = 70 breedte = 92 hoogte = 28 vulling = sel rand = lijn kleur = zacht label = "voorbeeld" actie = "voorbeeld 1" }
+  knop { links = 208 boven = 70 breedte = 68 hoogte = 28 vulling = sel rand = lijn kleur = zacht label = "wissen" actie = "wissen" }
+  knop { links = 283 boven = 70 breedte = 62 hoogte = 28 vulling = sel rand = lijn kleur = zacht label = "help" actie = "help" }
+  knop { links = 352 boven = 70 breedte = 86 hoogte = 28 vulling = sel rand = lijn kleur = zacht label = "bewerken" actie = "bewerken" }
+  knop { links = 445 boven = 70 breedte = 94 hoogte = 28 vulling = sel rand = lijn kleur = zacht label = "afsluiten" actie = "afsluiten" }
+
+  // ---- bladwijzers: de andere pagina's van deze browser ----------------
+  tekst { links = 560 boven = 77 grootte = 10 kleur = dim tekst = "bladen" }
+  tekst { links = 606 boven = 76 breedte = 70 hoogte = 20 grootte = 10.5 kleur = zacht tekst = "werkbank" actie = "werkbank" }
+  tekst { links = 682 boven = 76 breedte = 40 hoogte = 20 grootte = 10.5 kleur = zacht tekst = "taal" actie = "taal" }
+  tekst { links = 728 boven = 76 breedte = 56 hoogte = 20 grootte = 10.5 kleur = zacht tekst = "scherm" actie = "scherm" }
+  tekst { links = 790 boven = 76 breedte = 40 hoogte = 20 grootte = 10.5 kleur = zacht tekst = "help" actie = "help" }
+  vlak { links = marge boven = 104 breedte = W - 2 * marge hoogte = 1 vulling = lijn }
+
+  // ---- titels die van de toestand afhangen ----------------------------
+  stel bron_titel = "MODELBRON · " + staat.bron_naam + " · " + tekst(lengte(staat.bron_regels)) + " regels"
+  als staat.fout {
+    stel bron_titel = bron_titel + " · fout op regel " + tekst(staat.fout_regel)
+  }
+  stel uitvoer_titel = "UITVOER · " + tekst(lengte(staat.uitvoer_regels)) + " regels"
+  als staat.fout {
+    stel uitvoer_titel = "UITVOER · fout op regel " + tekst(staat.fout_regel)
+  }
+  stel voorbeelden_titel = "VOORBEELDEN · " + tekst(staat.gekozen + 1) + "/" + tekst(lengte(voorbeelden))
+  stel oplossing_titel = "OPLOSSINGEN · nog niet opgelost"
+  als staat.gedraaid {
+    stel oplossing_titel = "OPLOSSINGEN · " + tekst(staat.oplossingen) + " · " + tekst(staat.toewijzingen) + " toewijzingen"
+  }
+  als staat.fout {
+    stel oplossing_titel = "OPLOSSINGEN · fout op regel " + tekst(staat.fout_regel)
+  }
+
+  // ---- broncodeveld ----------------------------------------------------
+  kader {
+    links = 18
+    boven = 114
+    breedte = links_w
+    hoogte = editor_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = bron_titel
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    stel zichtbaar = vloer((editor_h - 50) / 17)
+    voor i, regel in staat.bron_regels {
+      als i < zichtbaar {
+        als staat.fout_regel == i + 1 {
+          vlak { links = 8 boven = 40 + i * 17 breedte = links_w - 16 hoogte = 16 ronding = 3 vulling = #30251f }
+        }
+        stel regel_kleur = papier
+        als begint_met(regel, "#") { stel regel_kleur = olijf }
+        als begint_met(regel, "oplossen") { stel regel_kleur = hel }
+        als begint_met(regel, "domein") { stel regel_kleur = hel }
+        als begint_met(regel, "variabele") { stel regel_kleur = hel }
+        als begint_met(regel, "beperking") { stel regel_kleur = hel }
+        tekst { links = 18 boven = 44 + i * 17 breedte = 30 uitlijnen = "rechts" grootte = 10.5 kleur = dim tekst = tekst(i + 1) }
+        tekst { links = 58 boven = 44 + i * 17 breedte = links_w - 72 grootte = 11.5 kleur = regel_kleur tekst = regel }
+      }
+    }
+    als lengte(staat.bron_regels) == 0 {
+      tekst { links = 58 boven = 44 grootte = 11.5 kleur = dim tekst = "— leeg — typ voorbeeld 1" }
+    }
+  }
+
+  // ---- uitvoer van het laatste model -----------------------------------
+  kader {
+    links = 18
+    boven = console_y
+    breedte = links_w
+    hoogte = console_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = uitvoer_titel
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    stel zichtbaar_uit = vloer((console_h - 52) / 16)
+    als staat.fout { stel zichtbaar_uit = zichtbaar_uit - 1 }
+    stel uit_kleur = papier
+    als staat.fout { stel uit_kleur = roest }
+    voor i, regel in staat.uitvoer_regels {
+      als i < zichtbaar_uit {
+        tekst { links = 18 boven = 42 + i * 16 breedte = links_w - 36 grootte = 11.5 kleur = uit_kleur tekst = regel }
+      }
+    }
+    als lengte(staat.uitvoer_regels) == 0 {
+      tekst { links = 18 boven = 42 breedte = links_w - 36 grootte = 11.5 kleur = dim tekst = "typ oplossen om het model te draaien" }
+    }
+    als staat.fout {
+      tekst { links = 18 boven = console_h - 24 breedte = links_w - 36 grootte = 10.5 kleur = roest tekst = "Lattice-fout: " + staat.fout_melding }
+    }
+  }
+
+  // ---- ingebouwde voorbeelden ------------------------------------------
+  kader {
+    links = rechts_x
+    boven = 114
+    breedte = rechts_w
+    hoogte = voorb_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = voorbeelden_titel
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    stel naam_w = max(90, rechts_w * 0.42)
+    voor i, vb in voorbeelden {
+      als vb.gekozen {
+        vlak { links = 10 boven = 40 + i * 34 breedte = rechts_w - 20 hoogte = 32 ronding = 7 vulling = sel }
+        vlak { links = 10 boven = 40 + i * 34 breedte = 3 hoogte = 32 ronding = 1 vulling = amber }
+      }
+      vlak { links = 10 boven = 40 + i * 34 breedte = rechts_w - 20 hoogte = 32 ronding = 7 actie = "voorbeeld " + tekst(i + 1) }
+      stel vb_kleur = zacht
+      als vb.gekozen { stel vb_kleur = hel }
+      tekst { links = 22 boven = 47 + i * 34 breedte = 24 grootte = 10.5 kleur = dim tekst = vb.nummer }
+      tekst { links = 50 boven = 44 + i * 34 breedte = naam_w grootte = 11.5 kleur = vb_kleur tekst = vb.naam }
+      tekst { links = 56 + naam_w boven = 46 + i * 34 breedte = rechts_w - 56 - naam_w - 14 grootte = 10 kleur = dim tekst = vb.omschrijving }
+    }
+  }
+
+  // ---- oplossingen -----------------------------------------------------
+  kader {
+    links = rechts_x
+    boven = opl_y
+    breedte = rechts_w
+    hoogte = opl_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = oplossing_titel
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    stel opl_zichtbaar = vloer((opl_h - 50) / 18)
+    als lengte(staat.oplossingsregels) == 0 {
+      stel leeg_tekst = "typ oplossen"
+      als staat.gedraaid { stel leeg_tekst = "geen oplossingen" }
+      tekst { links = 18 boven = 44 breedte = rechts_w - 36 grootte = 11 kleur = dim tekst = leeg_tekst }
+    } anders {
+      voor i, regel in staat.oplossingsregels {
+        als i < opl_zichtbaar {
+          tekst { links = 18 boven = 44 + i * 18 breedte = 22 grootte = 10 kleur = dim tekst = tekst(i + 1) }
+          tekst { links = 42 boven = 44 + i * 18 breedte = rechts_w - 60 grootte = 11 kleur = papier tekst = regel }
+        }
+      }
+    }
+  }
+
+  // ---- snelzoekstrook: de taalgroepen uit de Werkbank ------------------
+  kader {
+    links = 18
+    boven = strip_y
+    breedte = W - 36
+    hoogte = strip_h
+    vulling = paneel
+    rand = lijn
+    ronding = 10
+    streep = amber
+    titel = "SNELZOEKEN · NEDERLANDSE SYNTAXIS"
+    titelkleur = amber
+    titelgrootte = 11
+    scheidingskleur = lijn
+
+    stel kolomb = (W - 56) / max(1, lengte(grammatica))
+    voor i, groep in grammatica {
+      stel gx = 14 + i * kolomb
+      tekst { links = gx boven = 41 breedte = kolomb - 10 grootte = 10 kleur = hel tekst = groep.label + ":" }
+      tekst { links = gx boven = 57 breedte = kolomb - 10 grootte = 9.5 kleur = zacht omloop = waar tekst = samenvoegen(groep.onderdelen, " · ") }
+    }
+  }
+
+  // ---- opdrachtregel ---------------------------------------------------
+  vlak { links = marge boven = prompt_y breedte = W - 2 * marge hoogte = 34 ronding = 9 vulling = sel rand = diep }
+  tekst { links = 30 boven = prompt_y + 8 grootte = 13 kleur = amber tekst = "lattice›" }
+  tekst { links = 110 boven = prompt_y + 8 breedte = W - 2 * marge - 94 grootte = 12 kleur = papier tekst = blad.invoer }
+
+  // ---- statusbalk ------------------------------------------------------
+  stel status_midden = staat.status + " · " + tekst(staat.oplossingen) + " oplossingen · " + tekst(lengte(staat.bron_regels)) + " regels"
+  stel status_rechts = staat.bericht
+  als staat.bericht == "" { stel status_rechts = merk.hint }
+  vlak { links = 0 boven = H - 26 breedte = W hoogte = 26 vulling = diep }
+  tekst { links = 16 boven = H - 19 breedte = 400 grootte = 10 kleur = doek tekst = "LATTICE · SCHERMTAAL · EIGEN RENDERER · GEEN HTML/CSS/JS" }
+  tekst { links = 430 boven = H - 19 breedte = 250 grootte = 10 kleur = doek tekst = status_midden }
+  tekst { links = W - 380 boven = H - 19 breedte = 360 uitlijnen = "rechts" grootte = 10 kleur = doek tekst = status_rechts }
+
+  // ---- bewerkmodus: volledig scherm, getekend uit blad.bewerk ----------
+  als blad.modus == "bewerken" {
+    vlak { links = 0 boven = 0 breedte = W hoogte = H vulling = #08090a }
+    vlak { links = 64 boven = 92 breedte = W - 128 hoogte = H - 180 ronding = 12 vulling = paneel rand = lijn }
+    tekst { links = 86 boven = 109 grootte = 13 gewicht = "vet" kleur = amber tekst = "BEWERKEN · Esc bewaart de bron" }
+    vlak { links = 80 boven = 138 breedte = W - 160 hoogte = 1 vulling = lijn }
+    stel bewerk_zicht = vloer((H - 180 - 72) / 17)
+    voor i, regel in blad.bewerk_regels {
+      als i < bewerk_zicht {
+        tekst { links = 86 boven = 152 + i * 17 breedte = 30 uitlijnen = "rechts" grootte = 10 kleur = dim tekst = tekst(i + 1) }
+        tekst { links = 125 boven = 152 + i * 17 breedte = W - 230 grootte = 11.5 kleur = papier tekst = regel }
+      }
+    }
+    tekst { links = 86 boven = H - 118 breedte = W - 180 grootte = 10 kleur = dim tekst = "Enter = nieuwe regel · Backspace = wissen · Esc = bewaren" }
+  }
+}

@@ -1,0 +1,52 @@
+# Een 4x4 pseudo-sudoku met 2x2-hokken.
+# Rijen, kolommen en hokken zijn alle_verschillend; zes gegevens bepalen één uniek rooster.
+
+domein cel = 1..4
+
+variabele v00 in cel
+variabele v01 in cel
+variabele v02 in cel
+variabele v03 in cel
+variabele v10 in cel
+variabele v11 in cel
+variabele v12 in cel
+variabele v13 in cel
+variabele v20 in cel
+variabele v21 in cel
+variabele v22 in cel
+variabele v23 in cel
+variabele v30 in cel
+variabele v31 in cel
+variabele v32 in cel
+variabele v33 in cel
+
+beperking alle_verschillend(v00, v01, v02, v03)
+beperking alle_verschillend(v10, v11, v12, v13)
+beperking alle_verschillend(v20, v21, v22, v23)
+beperking alle_verschillend(v30, v31, v32, v33)
+
+beperking alle_verschillend(v00, v10, v20, v30)
+beperking alle_verschillend(v01, v11, v21, v31)
+beperking alle_verschillend(v02, v12, v22, v32)
+beperking alle_verschillend(v03, v13, v23, v33)
+
+beperking alle_verschillend(v00, v01, v10, v11)
+beperking alle_verschillend(v02, v03, v12, v13)
+beperking alle_verschillend(v20, v21, v30, v31)
+beperking alle_verschillend(v22, v23, v32, v33)
+
+beperking v00 == 1
+beperking v01 == 2
+beperking v10 == 3
+beperking v13 == 2
+beperking v22 == 4
+beperking v33 == 1
+
+oplossen {
+  toon tekst(v00) + " " + tekst(v01) + " " + tekst(v02) + " " + tekst(v03)
+  toon tekst(v10) + " " + tekst(v11) + " " + tekst(v12) + " " + tekst(v13)
+  toon tekst(v20) + " " + tekst(v21) + " " + tekst(v22) + " " + tekst(v23)
+  toon tekst(v30) + " " + tekst(v31) + " " + tekst(v32) + " " + tekst(v33)
+}
+
+toon "puzzels=" + tekst(aantal)

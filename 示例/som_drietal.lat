@@ -1,0 +1,20 @@
+# Geordende drietallen van verschillende cijfers met som 15.
+# Toont som(...), alle_verschillend(...) en een laat-binding binnen oplossen.
+
+domein cijfer = 1..9
+
+variabele a in cijfer
+variabele b in cijfer
+variabele c in cijfer
+
+beperking alle_verschillend(a, b, c)
+beperking som(a, b, c) == 15
+beperking a < b
+beperking b < c
+
+oplossen {
+  laat totaal = a + b + c
+  toon tekst(a) + "+" + tekst(b) + "+" + tekst(c) + " = " + tekst(totaal)
+}
+
+toon "drietallen=" + tekst(aantal)

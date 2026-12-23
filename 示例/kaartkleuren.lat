@@ -1,0 +1,17 @@
+# Kaartkleuring: drie gebieden, drie kleuren, geen twee buren gelijk.
+
+domein kleur = {1, 2, 3}
+
+variabele noord in kleur
+variabele midden in kleur
+variabele zuid in kleur
+
+beperking noord != midden
+beperking midden != zuid
+beperking noord != zuid
+
+oplossen {
+  toon "noord=" + tekst(noord) + " midden=" + tekst(midden) + " zuid=" + tekst(zuid)
+}
+
+toon "kleuringen=" + tekst(aantal)

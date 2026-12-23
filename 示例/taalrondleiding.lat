@@ -1,0 +1,40 @@
+# Taalrondleiding: veranderlijke variabelen, if/else, while,
+# recursieve functies en het lezen van een tekstbestand.
+# Draai vanuit de hoofdmap: ./解释器/C语言版/lattice-c run 示例/taalrondleiding.lat
+
+stel teller = 0
+zolang teller < 5 {
+  teller = teller + 1
+}
+
+functie faculteit(n) {
+  als n <= 1 {
+    geef 1
+  } anders {
+    geef n * faculteit(n - 1)
+  }
+}
+
+functie begroet(naam) {
+  geef "hallo " + naam
+}
+
+functie som_even(max) {
+  stel totaal = 0
+  stel i = 0
+  zolang i <= max {
+    als i % 2 == 0 {
+      totaal = totaal + i
+    }
+    i = i + 1
+  }
+  geef totaal
+}
+
+toon begroet("lattice")
+toon "5! = " + tekst(faculteit(5))
+toon "som_even(10) = " + tekst(som_even(10))
+toon "lus=" + tekst(teller)
+
+laat inhoud = lees("示例/bericht.txt")
+toon "bestand=" + inhoud
